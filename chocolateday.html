@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate Day</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2c1810, #1a0f0a);
+            color: #f5e6d3;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 600px;
+            padding: 20px;
+            position: relative;
+        }
+        .text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            margin: 10px 0;
+        }
+        .visible {
+            opacity: 1;
+        }
+        .melt {
+            animation: melt 2s ease-in-out;
+        }
+        @keyframes melt {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .glow {
+            text-shadow: 0 0 10px #d2691e;
+        }
+        .interactive {
+            cursor: pointer;
+            border: 2px solid #f5e6d3;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.5);
+            transition: background 0.3s;
+        }
+        .interactive:hover {
+            background: rgba(210, 105, 30, 0.3);
+        }
+        .hidden {
+            display: none;
+        }
+        .fade-out {
+            animation: fadeOut 3s ease-in-out forwards;
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        @media (max-width: 768px) {
+            .text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Opening -->
+        <div id="opening">
+            <div class="text visible">Chocolate Day.</div>
+            <div class="text visible" style="animation-delay: 1s;">They say chocolate is addictive…</div>
+            <div class="text visible" style="animation-delay: 2s;">…I agree.</div>
+            <div class="interactive" onclick="nextStep('tease')">Click to indulge.</div>
+        </div>
+
+        <!-- Tease Build-Up -->
+        <div id="tease" class="hidden">
+            <div class="text" id="tease1">The more I have you…</div>
+            <div class="text" id="tease2">…the more I want you.</div>
+            <div class="text" id="tease3">Unfair, right?</div>
+            <div class="interactive" onclick="nextStep('affected')">Keep going.</div>
+        </div>
+
+        <!-- Affected by You -->
+        <div id="affected" class="hidden">
+            <div class="text glow" id="affect1">I’m affected by you.</div>
+            <div class="text glow" id="affect2">Your presence sticks… like chocolate on my mind.</div>
+            <div class="text glow" id="affect3">One taste was enough.</div>
+            <div class="interactive" onclick="nextStep('flirty')">Dive deeper.</div>
+        </div>
+
+        <!-- Flirty Push -->
+        <div id="flirty" class="hidden">
+            <div class="text" id="flirt1">You know what’s dangerous?</div>
+            <div class="text" id="flirt2">You pretending you don’t know this already.</div>
+            <div class="text" id="flirt3">Yeah… don’t look away, Madam 😏</div>
+            <div class="interactive" onclick="nextStep('reveal')">Reveal the truth.</div>
+        </div>
+
+        <!-- Chocolate Day Reveal -->
+        <div id="reveal" class="hidden">
+            <div class="text" id="rev1">So yes…</div>
+            <div class="text" id="rev2">Happy Chocolate Day 🍫</div>
+            <div class="text" id="rev3">To the one I’m clearly addicted to.</div>
+            <div class="interactive" onclick="finale()">One last tease.</div>
+        </div>
+
+        <!-- Finale -->
+        <div id="finale" class="hidden">
+            <div class="text melt" id="fin1">Careful.</div>
+            <div class="text melt" id="fin2">Too much of me…</div>
+            <div class="text melt" id="fin3">…and you won’t stop craving us.</div>
+            <div class="text" id="fin4">— felt that, didn’t you?</div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 'opening';
+        let teaseIndex = 0;
+        let affectIndex = 0;
+        let flirtIndex = 0;
+        let revIndex = 0;
+        let finIndex = 0;
+
+        function nextStep(step) {
+            document.getElementById(currentStep).classList.add('hidden');
+            document.getElementById(step).classList.remove('hidden');
+            currentStep = step;
+            if (step === 'tease') {
+                revealTease();
+            } else if (step === 'affected') {
+                revealAffected();
+            } else if (step === 'flirty') {
+                revealFlirty();
+            } else if (step === 'reveal') {
+                revealReveal();
+            }
+        }
+
+        function revealTease() {
+            const texts = ['tease1', 'tease2', 'tease3'];
+            texts.forEach((id, index) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('visible', 'melt');
+                }, index * 1500);
+            });
+        }
+
+        function revealAffected() {
+            const texts = ['affect1', 'affect2', 'affect3'];
+            texts.forEach((id, index) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('visible');
+                }, index * 2000);
+            });
+        }
+
+        function revealFlirty() {
+            const texts = ['flirt1', 'flirt2', 'flirt3'];
+            texts.forEach((id, index) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('visible');
+                }, index * 1500);
+            });
+        }
+
+        function revealReveal() {
+            const texts = ['rev1', 'rev2', 'rev3'];
+            texts.forEach((id, index) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('visible');
+                }, index * 1500);
+            });
+        }
+
+        function finale() {
+            document.getElementById('reveal').classList.add('hidden');
+            document.getElementById('finale').classList.remove('hidden');
+            const texts = ['fin1', 'fin2', 'fin3', 'fin4'];
+            texts.forEach((id, index) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('visible');
+                }, index * 1500);
+            });
+            setTimeout(() => {
+                document.getElementById('finale').classList.add('fade-out');
+            }, 7000);
+        }
+    </script>
+</body>
+</html>
